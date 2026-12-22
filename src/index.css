@@ -1,0 +1,436 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FAF7F2;
+  --color-cream: #FFFDF9;
+  --color-parchment: #F5EDE2;
+  --color-burgundy: #702C42;
+  --color-burgundy-deep: #4E1B2D;
+  --color-burgundy-soft: #8A3E56;
+  --color-wine: #3A1222;
+  --color-wine-deep: #260B16;
+  --color-gold: #B99A69;
+  --color-brass: #C9A46A;
+  --color-gold-light: #DCC79E;
+  --color-gold-foil: #F3E2BE;
+  --color-gold-ink: #80633C;
+  --color-sage: #7B8467;
+  --color-rose: #D2A09A;
+  --color-rose-soft: #EBCFC9;
+  --color-rose-mist: #F6E7E2;
+  --color-beige: #EFE4D4;
+  --color-beige-deep: #DFCEB6;
+  --color-leaf: #C3AD84;
+  --color-leaf-deep: #A88F66;
+  --color-charcoal: #40343A;
+
+  --font-display: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-script: "Pinyon Script", "Cormorant Garamond Variable", cursive;
+  --font-label: "Jost Variable", "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-bengali: "Noto Serif Bengali Variable", "Noto Serif Bengali", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--color-ivory);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-display);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Fine handmade-paper grain laid gently over the whole composition. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 46;
+    pointer-events: none;
+    opacity: 0.16;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.3 0 0 0 0 0.22 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+
+  ::selection {
+    background: var(--color-burgundy);
+    color: var(--color-cream);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-family: var(--font-label);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--color-gold-ink);
+  }
+
+  @media (min-width: 640px) {
+    .eyebrow {
+      font-size: 0.72rem;
+    }
+  }
+
+  /* Metallic gold lettering for ornaments, seals and small display accents. */
+  .foil-text {
+    background-image: linear-gradient(
+      112deg,
+      #8B6736 0%,
+      #C9A46A 22%,
+      #F6E8CA 44%,
+      #D8B77E 62%,
+      #9B7643 82%,
+      #D9BC8B 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 1px 0 rgba(85, 56, 24, 0.22));
+  }
+
+  /* Deep wine-to-burgundy ink with a warm brass glint for calligraphic names. */
+  /* Wine-to-brass foil gradient; continuous across animated letters too. */
+  .name-foil {
+    background-image: linear-gradient(
+      160deg,
+      #5A1E33 0%,
+      #7C3047 32%,
+      #4C172A 58%,
+      #8C4A55 78%,
+      #3A1222 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 1px 1px rgba(255, 248, 236, 0.7));
+  }
+
+  /* Each letter samples one slice of a single name-wide gradient. */
+  .name-foil [data-letter],
+  .name-foil [data-closing-letter]:not([data-foil-skip]) {
+    background-image: linear-gradient(
+      90deg,
+      #5A1E33 0%,
+      #7C3047 28%,
+      #4C172A 55%,
+      #8C4A55 78%,
+      #3A1222 100%
+    );
+    background-size: var(--foil-span, 1000%) 100%;
+    background-position: var(--foil-offset, 0%) 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Warm layered shadow + fine embossed inner edge for paper cards. */
+  .paper-panel {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 0 0 1px rgba(201, 164, 106, 0.16),
+      0 2px 6px -2px rgba(78, 27, 45, 0.12),
+      0 28px 70px -38px rgba(78, 27, 45, 0.42),
+      0 60px 110px -70px rgba(58, 18, 34, 0.38);
+  }
+
+  /* Soft watercolor wash used behind the landing names. */
+  .hero-wash {
+    background-image:
+      radial-gradient(38% 32% at 30% 34%, rgba(236, 207, 201, 0.42) 0%, transparent 72%),
+      radial-gradient(34% 30% at 72% 38%, rgba(220, 199, 158, 0.34) 0%, transparent 72%),
+      radial-gradient(50% 42% at 50% 66%, rgba(245, 237, 226, 0.85) 0%, transparent 78%),
+      radial-gradient(ellipse at 50% 32%, #FFFDF9 0%, #FAF4EB 54%, #EFE2D1 100%);
+  }
+
+  /* Foil-bordered paper tile for the countdown numerals. */
+  .countdown-card {
+    border: 1px solid transparent;
+    background:
+      radial-gradient(ellipse at 50% 0%, #FFFDF9 0%, #FAF4EA 68%, #F2E6D5 100%) padding-box,
+      linear-gradient(
+        140deg,
+        var(--color-gold) 0%,
+        var(--color-gold-foil) 35%,
+        var(--color-brass) 70%,
+        var(--color-gold) 100%
+      ) border-box;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.85),
+      0 18px 38px -24px rgba(78, 27, 45, 0.45);
+  }
+
+  .countdown-card::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: inherit;
+    border: 1px solid rgba(201, 164, 106, 0.22);
+    pointer-events: none;
+  }
+
+  /* Gold-foil hairline frame for the keepsake map inset. */
+  .map-frame {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(#FFFDF9, #FFFDF9) padding-box,
+      linear-gradient(
+        135deg,
+        var(--color-gold) 0%,
+        var(--color-gold-foil) 32%,
+        var(--color-brass) 62%,
+        var(--color-gold) 100%
+      ) border-box;
+  }
+
+  /* Antique map inset: desaturated until hovered or focused. */
+  .map-tint iframe {
+    filter: sepia(0.3) saturate(0.72) contrast(0.98) brightness(1.02);
+    transition: filter 0.6s ease;
+  }
+
+  .map-tint:hover iframe,
+  .map-tint:focus-within iframe {
+    filter: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Decorative motion
+--------------------------------------------------------------------------- */
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes toran-sway {
+  from {
+    transform: rotate(-1.8deg);
+  }
+  to {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes petal-drift {
+  0% {
+    transform: translate3d(0, -14vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--petal-opacity, 0.75);
+  }
+  85% {
+    opacity: var(--petal-opacity, 0.75);
+  }
+  100% {
+    transform: translate3d(var(--petal-drift-x, 60px), 114vh, 0) rotate(var(--petal-spin, 320deg));
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer-loop {
+  0% {
+    transform: translateX(-170%) skewX(-18deg);
+  }
+  22% {
+    transform: translateX(280%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(280%) skewX(-18deg);
+  }
+}
+
+@keyframes shimmer-once {
+  0% {
+    transform: translateX(-170%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(280%) skewX(-18deg);
+  }
+}
+
+@keyframes chevron-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes dust-float {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translate3d(0, 0, 0) scale(0.85);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(6px, -14px, 0) scale(1.15);
+  }
+}
+
+.gold-dust {
+  animation: dust-float 7.5s ease-in-out infinite;
+}
+
+.spin-slow {
+  animation: spin-slow 180s linear infinite;
+}
+
+.spin-slow-reverse {
+  animation: spin-slow 240s linear infinite reverse;
+}
+
+.toran-sway {
+  transform-box: view-box;
+  animation: toran-sway 6s ease-in-out infinite alternate;
+}
+
+.float-soft {
+  animation: bob 6.5s ease-in-out infinite;
+}
+
+.float-soft-delayed {
+  animation: bob 7.5s ease-in-out -2.5s infinite;
+}
+
+.petal-drift {
+  animation: petal-drift var(--petal-duration, 16s) linear var(--petal-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-chevron {
+  animation: chevron-nudge 2.2s ease-in-out infinite;
+}
+
+.pulse-ring {
+  animation: pulse-ring 2.6s ease-in-out infinite;
+}
+
+/* CTA sheen: idle shimmer with long pauses, quick sweep on hover. */
+.btn-sheen {
+  transform: translateX(-170%) skewX(-18deg);
+  animation: shimmer-loop 5.6s cubic-bezier(0.22, 1, 0.36, 1) 1.8s infinite;
+}
+
+.group:hover .btn-sheen,
+.group:focus-visible .btn-sheen {
+  animation: shimmer-once 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+/* Curtain fabric used by the opening drapes and closing stage edges. */
+.curtain-fabric {
+  background-color: #5a2035;
+  background-image:
+    linear-gradient(180deg, rgba(30, 8, 16, 0.55) 0%, rgba(30, 8, 16, 0) 16%, rgba(30, 8, 16, 0) 82%, rgba(30, 8, 16, 0.5) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='96' viewBox='0 0 64 96'%3E%3Cg fill='none' stroke='%23DCC79E' stroke-opacity='0.16' stroke-width='1'%3E%3Cpath d='M32 6 C 50 24 50 40 32 48 C 14 40 14 24 32 6 Z'/%3E%3Cpath d='M32 48 C 50 56 50 72 32 90 C 14 72 14 56 32 48 Z'/%3E%3Ccircle cx='32' cy='48' r='2.6'/%3E%3C/g%3E%3C/svg%3E"),
+    repeating-linear-gradient(
+      90deg,
+      #45182a 0%,
+      #5f2338 9%,
+      #7e3650 20%,
+      #8f425c 27%,
+      #7a3249 36%,
+      #5a2035 48%,
+      #7a3249 60%,
+      #8f425c 70%,
+      #7e3650 79%,
+      #5f2338 91%,
+      #45182a 100%
+    );
+  background-size: 100% 100%, 64px 96px, 150px 100%;
+  background-repeat: no-repeat, repeat, repeat;
+}
+
+.curtain-fringe {
+  background-image:
+    repeating-linear-gradient(90deg, rgba(220, 199, 158, 0.95) 0px, rgba(220, 199, 158, 0.95) 1.5px, transparent 1.5px, transparent 5px),
+    linear-gradient(180deg, #b99a69 0%, #8a6d45 100%);
+  background-size: 5px 100%, 100% 100%;
+}
+
+/* On short (landscape phone) viewports the card can scroll beneath the garland,
+   so the garland tucks behind it to keep the copy legible. */
+@media (max-height: 620px) {
+  .gate-toran {
+    z-index: 15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .spin-slow,
+  .spin-slow-reverse,
+  .toran-sway,
+  .float-soft,
+  .float-soft-delayed,
+  .petal-drift,
+  .animate-chevron,
+  .pulse-ring,
+  .gold-dust,
+  .btn-sheen {
+    animation: none !important;
+  }
+
+  .petal-drift {
+    display: none !important;
+  }
+
+  .btn-sheen {
+    display: none;
+  }
+}
